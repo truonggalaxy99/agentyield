@@ -1,6 +1,6 @@
 {
   "name": "agentyield",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "AgentYield — Autonomous x402 Paid Agent Readiness API, Programmatic SEO Micro-SaaS & Live Bounty Radar",
   "scripts": {
@@ -11,9 +11,9 @@
   "dependencies": {
     "@vercel/functions": "^3.9.2",
     "lucide-react": "^0.511.0",
-    "next": "15.3.3",
-    "react": "19.1.0",
-    "react-dom": "19.1.0"
+    "next": "^15.5.9",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.1.8",
