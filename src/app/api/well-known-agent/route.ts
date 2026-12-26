@@ -33,6 +33,14 @@ export async function GET(req: NextRequest) {
           pricing: "free",
         },
         {
+          id: "x402-brand-intelligence",
+          name: "Paid Real-Time Brand, Socials, JSON-LD & Domain Intelligence API",
+          endpoint: `${origin}/api/v1/brand-intel`,
+          method: "GET",
+          queryParams: ["domain", "chain", "txHash"],
+          pricing: "$0.05 USDC/USDT via HTTP 402 (x402 v2)",
+        },
+        {
           id: "x402-production-bundle",
           name: "Paid 6-File Agentic & x402 Deployment Bundle",
           endpoint: `${origin}/api/v1/pro-pack`,

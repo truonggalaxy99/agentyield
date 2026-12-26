@@ -74,10 +74,12 @@ export async function verifyOnchainPayment(params: {
   txHash: string;
   chain: "base" | "bsc";
   recipientAddress?: string;
+  minUsdCents?: number;
 }): Promise<VerificationOutcome> {
   const chainKey = params.chain === "bsc" ? "bsc" : "base";
   const chainCfg = SUPPORTED_CHAINS[chainKey];
   const recipient = (params.recipientAddress || DEFAULT_PAYOUT_ADDRESS).toLowerCase();
+  const cents = BigInt(params.minUsdCents ?? 25);
 
   if (!/^0x[a-fA-F0-9]{64}$/.test(params.txHash.trim())) {
     return {
@@ -128,7 +130,8 @@ export async function verifyOnchainPayment(params: {
       const rawData = log.data && log.data !== "0x" ? log.data : "0x0";
       const amount = BigInt(rawData);
 
-      if (toAddr === recipient && amount >= matchedToken.minUnits) {
+      const requiredTokenUnits = (matchedToken.minUnits * cents) / BigInt(25);
+      if (toAddr === recipient && amount >= requiredTokenUnits) {
         return {
           verified: true,
           chain: chainKey,
@@ -143,7 +146,8 @@ export async function verifyOnchainPayment(params: {
 
     // 2. Fallback: Native ETH / BNB transfer >= floor
     const nativeValue = tx.value && tx.value !== "0x" ? BigInt(tx.value) : BigInt(0);
-    if (tx.to && tx.to.toLowerCase() === recipient && nativeValue >= chainCfg.minNativeWei) {
+    const requiredNativeWei = (chainCfg.minNativeWei * cents) / BigInt(25);
+    if (tx.to && tx.to.toLowerCase() === recipient && nativeValue >= requiredNativeWei) {
       return {
         verified: true,
         chain: chainKey,
