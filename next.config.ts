@@ -9,6 +9,10 @@ const nextConfig: NextConfig = {
         source: "/.well-known/agent.json",
         destination: "/api/well-known-agent",
       },
+      {
+        source: "/.well-known/402index-verify.txt",
+        destination: "/api/verify-402index",
+      },
     ];
   },
 };
