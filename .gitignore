@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Next.js & Vercel
+.next/
+out/
+build/
+.vercel/
+
+# Local Secrets, Wallet & Daemon Runtime (NEVER COMMIT)
+.secrets/
+daemon/output/
+daemon/repos/
+daemon/*.log
+.env
+.env.*
+!.env.example
+
+# Misc
+*.pem
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts
